@@ -1,0 +1,1 @@
+In this example we read a freefem mesh and print its geometrical data
