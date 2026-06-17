@@ -127,3 +127,10 @@ dmypy.json
 
 # Pyre type checker
 .pyre/
+docs/*.pdf
+docs/*.pptx
+docs/*.odt
+*.PNG
+bands.png
+wave_functions.png
+bands.dat
