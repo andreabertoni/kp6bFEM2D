@@ -10,6 +10,16 @@ from nwkp6.mesh import Mesh
 from nwkp6 import fem
 from nwkp6.makebulkham import Hamiltonian
 from nwkp6._materialparams import kpparams_db, kpparams_SiGex
+import ast
+def kpparams_user(name):
+    with open("examples/ex3/user_parameters.dict", "r") as f:
+        d = ast.literal_eval(f.read())
+    return d[name]
+import ast
+def kpparams_user(name):
+    with open("examples/ex3/user_parameters.dict", "r") as f:
+        d = ast.literal_eval(f.read())
+    return d[name]
 
 from nwkp6 import visualization
 from matplotlib.patches import Polygon
@@ -32,8 +42,8 @@ def main():
 
     mesh.set_finite_element_space(shape_function_kind='LagrangeLinear')
     
-    pa1 = kpparams_SiGex(indata.xSiGealloy_input_1)
-    pa2 = kpparams_SiGex(indata.xSiGealloy_input_2)
+    pa1 = kpparams_user("xSiGe_1")
+    pa2 = kpparams_user("xSiGe_2")
 
     pa1["deltaso"] *= elcharge
     pa2["deltaso"] *= elcharge
